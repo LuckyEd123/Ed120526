@@ -1,0 +1,142 @@
+/* Print Pages — Shared Stylesheet */
+:root {
+  --ink: #07101f;
+  --ink-mid: #112038;
+  --gold: #c9a84c;
+  --gold-pale: #f0d98c;
+  --text: #1a1208;
+  --text-mid: #2e200e;
+  --muted: #7a6648;
+  --border-gold: rgba(201,168,76,0.25);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Crimson Text', Georgia, serif;
+  color: var(--text);
+  line-height: 1.85;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+.print-nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.75rem 2rem;
+  background: rgba(7,16,31,0.97);
+  border-bottom: 2px solid var(--gold);
+}
+.print-nav-brand {
+  font-family: 'Cinzel', serif; font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.12em; color: var(--gold-pale); text-decoration: none;
+}
+.print-nav-brand .cross { color: var(--gold); margin-right: 0.4rem; }
+.print-nav-actions { display: flex; gap: 0.6rem; align-items: center; }
+.print-nav-btn {
+  font-family: 'Cinzel', serif; font-size: 0.62rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: #fff;
+  background: linear-gradient(135deg, var(--ink-mid), #1a2d58);
+  border: 1px solid rgba(201,168,76,0.4); border-radius: 0.25rem;
+  padding: 0.55rem 1.4rem; cursor: pointer; transition: all 0.2s ease;
+}
+.print-nav-btn:hover {
+  border-color: var(--gold); color: var(--gold-pale);
+  background: linear-gradient(135deg, var(--ink), var(--ink-mid));
+}
+.print-nav-back {
+  color: rgba(255,255,255,0.6); text-decoration: none;
+  font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.1em; transition: color 0.2s;
+}
+.print-nav-back:hover { color: var(--gold-pale); }
+.print-container { max-width: 800px; margin: 0 auto; padding: 2rem 2.5rem 4rem; }
+.print-cover {
+  text-align: center; padding: 3rem 0 2.5rem;
+  border-bottom: 2px solid var(--gold); margin-bottom: 2.5rem;
+}
+.print-cover .cover-cross { font-size: 2.4rem; color: var(--gold); display: block; margin-bottom: 1rem; }
+.print-cover h1 {
+  font-family: 'Cinzel', serif; font-size: 2rem; font-weight: 700;
+  color: var(--ink); letter-spacing: 0.06em; margin: 0 0 0.5rem; line-height: 1.25;
+}
+.print-cover .cover-subtitle {
+  font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 0.12em; color: var(--muted); margin: 0.4rem 0 0;
+}
+.print-cover .cover-author {
+  font-family: 'Cinzel', serif; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 0.8rem 0 0;
+}
+.print-cover .cover-verse {
+  font-style: italic; font-size: 1.1rem; color: var(--text-mid); margin: 1.2rem 0 0; line-height: 1.7;
+}
+.print-section { margin-bottom: 3rem; }
+.print-section-header {
+  text-align: center; padding-bottom: 1.2rem; margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-gold); page-break-after: avoid;
+}
+.print-section-header .section-cross { font-size: 1.4rem; color: var(--gold); display: block; margin-bottom: 0.5rem; }
+.print-section-header h2 {
+  font-family: 'Cinzel', serif; font-size: 1.4rem; font-weight: 700;
+  color: var(--ink); letter-spacing: 0.06em; margin: 0 0 0.3rem; line-height: 1.3;
+}
+.print-section-header .section-eyebrow {
+  font-family: 'Cinzel', serif; font-size: 0.6rem; font-weight: 600;
+  letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin: 0 0 0.5rem;
+}
+.print-text { font-size: 1.08rem; color: var(--text-mid); line-height: 1.85; margin: 0 0 1.2rem; }
+.print-text:last-child { margin-bottom: 0; }
+.print-text em { color: var(--ink-mid); }
+.print-scripture {
+  border-left: 3px solid var(--gold); padding: 1.2rem 1.6rem;
+  margin: 1.5rem 0; background: rgba(201,168,76,0.04); page-break-inside: avoid;
+}
+.print-scripture blockquote {
+  font-style: italic; font-size: 1.08rem; color: var(--ink-mid); margin: 0 0 0.4rem; line-height: 1.8;
+}
+.print-scripture cite {
+  font-family: 'Cinzel', serif; font-size: 0.65rem; font-weight: 600;
+  letter-spacing: 0.14em; color: var(--gold); font-style: normal;
+}
+.print-callout {
+  border: 1px solid var(--border-gold); border-left: 3px solid var(--gold);
+  border-radius: 0.3rem; padding: 1.5rem 1.8rem; margin: 1.8rem 0; page-break-inside: avoid;
+}
+.print-callout h3 {
+  font-family: 'Cinzel', serif; font-size: 0.9rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin: 0 0 1rem; text-align: center;
+}
+.print-photo { max-width: 280px; border-radius: 0.4rem; border: 2px solid var(--gold); display: block; margin: 1rem auto; }
+.print-photo-caption { text-align: center; font-style: italic; font-size: 0.85rem; color: var(--muted); margin: 0.3rem 0 1rem; }
+.print-tracklist { list-style: none; padding: 0; margin: 1rem 0; }
+.print-tracklist li {
+  font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 0.04em; color: var(--ink-mid); padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+.print-tracklist li:last-child { border-bottom: none; }
+.print-footer {
+  text-align: center; padding: 2.5rem 0 1rem;
+  border-top: 2px solid var(--gold); margin-top: 3rem;
+}
+.print-footer .footer-cross { font-size: 1.4rem; color: var(--gold); display: block; margin-bottom: 0.5rem; }
+.print-footer p { font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.14em; color: var(--muted); margin: 0.3rem 0; }
+.print-footer .footer-verse {
+  font-family: 'Crimson Text', serif; font-style: italic; font-size: 0.95rem;
+  color: var(--text-mid); letter-spacing: 0; margin-bottom: 0.8rem; line-height: 1.6;
+}
+@media print {
+  .print-nav { display: none !important; }
+  body { font-size: 11pt; line-height: 1.7; }
+  .print-container { max-width: 100%; padding: 0; }
+  .print-cover { padding: 2rem 0 1.5rem; }
+  .print-cover h1 { font-size: 18pt; }
+  .print-section-header { page-break-after: avoid; }
+  .print-scripture, .print-callout { page-break-inside: avoid; }
+  .print-photo { max-width: 220px; }
+  a { color: inherit; text-decoration: none; }
+}
+@media screen and (max-width: 600px) {
+  .print-container { padding: 1.5rem 1.2rem 3rem; }
+  .print-cover h1 { font-size: 1.5rem; }
+  .print-section-header h2 { font-size: 1.15rem; }
+  .print-nav { padding: 0.6rem 1rem; flex-wrap: wrap; gap: 0.4rem; }
+}
