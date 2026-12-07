@@ -11,35 +11,40 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="print-style.css">
 <style>
-  .print-pdf-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin: 1.5rem 0 2rem; }
-  .print-pdf-card { border: 1px solid var(--border-gold); border-radius: 0.4rem; overflow: hidden; page-break-inside: avoid; }
-  .print-pdf-card .pdf-title {
-    font-family: 'Cinzel', serif; font-size: 0.72rem; font-weight: 700;
-    letter-spacing: 0.08em; color: var(--ink-mid); padding: 1rem 1.4rem;
-    border-bottom: 1px solid var(--border-gold); margin: 0; text-align: center;
+  .doc-list { list-style: none; padding: 0; margin: 1.2rem 0 2rem; }
+  .doc-list li {
+    font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 600;
+    letter-spacing: 0.04em; color: var(--ink-mid); padding: 0.65rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    display: flex; justify-content: space-between; align-items: center;
   }
-  .print-pdf-card embed { display: block; width: 100%; height: 80vh; min-height: 600px; background: #fff; }
-  .print-pdf-card .pdf-link { text-align: center; padding: 0.6rem; font-size: 0.82rem; }
-  .print-pdf-card .pdf-link a {
-    color: var(--gold); text-decoration: none; font-family: 'Cinzel', serif;
-    font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  .doc-list li:last-child { border-bottom: none; }
+  .doc-list a {
+    color: var(--gold); text-decoration: none; font-size: 0.65rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
   }
+  .doc-list a:hover { text-decoration: underline; }
   .print-text-group { margin-bottom: 2rem; }
   .print-text-group-title {
     font-family: 'Cinzel', serif; font-size: 0.68rem; font-weight: 700;
     letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mid);
     margin: 0 0 0.8rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border-gold);
   }
-  .print-text-images { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.8rem; }
-  .print-text-images img { width: 100%; border-radius: 0.35rem; border: 1px solid var(--border-gold); }
+  .print-text-images {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem;
+  }
+  .print-text-images img {
+    width: 100%; border-radius: 0.35rem; border: 1px solid var(--border-gold);
+  }
   .print-docs-heading {
     font-family: 'Cinzel', serif; font-size: 0.72rem; font-weight: 700;
     letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
-    margin: 2.5rem 0 1.2rem; text-align: center;
+    margin: 2.5rem 0 0.6rem; text-align: center;
   }
   @media print {
-    .print-pdf-card embed { height: auto; min-height: 400px; }
-    .print-text-images { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+    .print-text-images { grid-template-columns: repeat(2, 1fr); }
+    .print-text-images img { page-break-inside: avoid; }
+    .doc-list a { display: none; }
   }
   @media screen and (max-width: 600px) {
     .print-text-images { grid-template-columns: 1fr; }
@@ -88,57 +93,39 @@
     </div>
 
     <p class="print-docs-heading">Supporting Documents</p>
+    <p class="print-text" style="text-align:center; font-style:italic; margin-bottom:0.5rem;">The following documents accompany this testimony. Print each separately from the links below.</p>
 
-    <div class="print-pdf-grid">
-      <div class="print-pdf-card">
-        <p class="pdf-title">Letter from Doctor</p>
-        <embed src="workcover/letterfromdoctor.pdf" type="application/pdf">
-        <p class="pdf-link"><a href="workcover/letterfromdoctor.pdf" target="_blank" rel="noopener">Open in new tab</a></p>
-      </div>
-
-      <div class="print-pdf-card">
-        <p class="pdf-title">Affidavit — God's Protocol</p>
-        <embed src="workcover/affidavit-gods-protocol.pdf" type="application/pdf">
-        <p class="pdf-link"><a href="workcover/affidavit-gods-protocol.pdf" target="_blank" rel="noopener">Open in new tab</a></p>
-      </div>
-
-      <div class="print-pdf-card">
-        <p class="pdf-title">Document — 10 May 2026</p>
-        <embed src="workcover/DOC100526-10052026150122.pdf" type="application/pdf">
-        <p class="pdf-link"><a href="workcover/DOC100526-10052026150122.pdf" target="_blank" rel="noopener">Open in new tab</a></p>
-      </div>
-
-      <div class="print-pdf-card">
-        <p class="pdf-title">Document — 27 May 2026</p>
-        <embed src="workcover/DOC270526-27052026173840.pdf" type="application/pdf">
-        <p class="pdf-link"><a href="workcover/DOC270526-27052026173840.pdf" target="_blank" rel="noopener">Open in new tab</a></p>
-      </div>
-    </div>
+    <ul class="doc-list">
+      <li><span>1. Letter from Doctor</span> <a href="workcover/letterfromdoctor.pdf" target="_blank">Open PDF</a></li>
+      <li><span>2. Affidavit — God's Protocol</span> <a href="workcover/affidavit-gods-protocol.pdf" target="_blank">Open PDF</a></li>
+      <li><span>3. Document — 10 May 2026</span> <a href="workcover/DOC100526-10052026150122.pdf" target="_blank">Open PDF</a></li>
+      <li><span>4. Document — 27 May 2026</span> <a href="workcover/DOC270526-27052026173840.pdf" target="_blank">Open PDF</a></li>
+    </ul>
 
     <p class="print-docs-heading">Text Message Evidence</p>
 
     <div class="print-text-group">
       <p class="print-text-group-title">Messages with Mark</p>
       <div class="print-text-images">
-        <img src="workcover/text-mark-1.jpeg" alt="Text message with Mark - 1">
-        <img src="workcover/text-mark-2.jpeg" alt="Text message with Mark - 2">
-        <img src="workcover/text-mark-3.jpeg" alt="Text message with Mark - 3">
-        <img src="workcover/text-mark-4.jpeg" alt="Text message with Mark - 4">
-        <img src="workcover/text-mark-5.jpeg" alt="Text message with Mark - 5">
-        <img src="workcover/text-mark-6.jpeg" alt="Text message with Mark - 6">
-        <img src="workcover/text-mark-7.jpeg" alt="Text message with Mark - 7">
-        <img src="workcover/text-mark-8.jpeg" alt="Text message with Mark - 8">
-        <img src="workcover/text-mark-9.jpeg" alt="Text message with Mark - 9">
+        <img src="workcover/text-mark-1.jpeg" alt="Text message with Mark - 1" loading="lazy">
+        <img src="workcover/text-mark-2.jpeg" alt="Text message with Mark - 2" loading="lazy">
+        <img src="workcover/text-mark-3.jpeg" alt="Text message with Mark - 3" loading="lazy">
+        <img src="workcover/text-mark-4.jpeg" alt="Text message with Mark - 4" loading="lazy">
+        <img src="workcover/text-mark-5.jpeg" alt="Text message with Mark - 5" loading="lazy">
+        <img src="workcover/text-mark-6.jpeg" alt="Text message with Mark - 6" loading="lazy">
+        <img src="workcover/text-mark-7.jpeg" alt="Text message with Mark - 7" loading="lazy">
+        <img src="workcover/text-mark-8.jpeg" alt="Text message with Mark - 8" loading="lazy">
+        <img src="workcover/text-mark-9.jpeg" alt="Text message with Mark - 9" loading="lazy">
       </div>
     </div>
 
     <div class="print-text-group">
       <p class="print-text-group-title">Messages with Joey</p>
       <div class="print-text-images">
-        <img src="workcover/text-joey-1.jpeg" alt="Text message with Joey - 1">
-        <img src="workcover/text-joey-2.jpeg" alt="Text message with Joey - 2">
-        <img src="workcover/text-joey-3.jpeg" alt="Text message with Joey - 3">
-        <img src="workcover/text-joey-4.jpeg" alt="Text message with Joey - 4">
+        <img src="workcover/text-joey-1.jpeg" alt="Text message with Joey - 1" loading="lazy">
+        <img src="workcover/text-joey-2.jpeg" alt="Text message with Joey - 2" loading="lazy">
+        <img src="workcover/text-joey-3.jpeg" alt="Text message with Joey - 3" loading="lazy">
+        <img src="workcover/text-joey-4.jpeg" alt="Text message with Joey - 4" loading="lazy">
       </div>
     </div>
   </section>
