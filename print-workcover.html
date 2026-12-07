@@ -10,6 +10,41 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="print-style.css">
+<style>
+  .print-pdf-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin: 1.5rem 0 2rem; }
+  .print-pdf-card { border: 1px solid var(--border-gold); border-radius: 0.4rem; overflow: hidden; page-break-inside: avoid; }
+  .print-pdf-card .pdf-title {
+    font-family: 'Cinzel', serif; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.08em; color: var(--ink-mid); padding: 1rem 1.4rem;
+    border-bottom: 1px solid var(--border-gold); margin: 0; text-align: center;
+  }
+  .print-pdf-card embed { display: block; width: 100%; height: 80vh; min-height: 600px; background: #fff; }
+  .print-pdf-card .pdf-link { text-align: center; padding: 0.6rem; font-size: 0.82rem; }
+  .print-pdf-card .pdf-link a {
+    color: var(--gold); text-decoration: none; font-family: 'Cinzel', serif;
+    font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .print-text-group { margin-bottom: 2rem; }
+  .print-text-group-title {
+    font-family: 'Cinzel', serif; font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mid);
+    margin: 0 0 0.8rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border-gold);
+  }
+  .print-text-images { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.8rem; }
+  .print-text-images img { width: 100%; border-radius: 0.35rem; border: 1px solid var(--border-gold); }
+  .print-docs-heading {
+    font-family: 'Cinzel', serif; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+    margin: 2.5rem 0 1.2rem; text-align: center;
+  }
+  @media print {
+    .print-pdf-card embed { height: auto; min-height: 400px; }
+    .print-text-images { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  }
+  @media screen and (max-width: 600px) {
+    .print-text-images { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
 
@@ -52,32 +87,59 @@
       <cite>— Philippians 4:19</cite>
     </div>
 
-    <div class="print-section-header" style="margin-top: 2.5rem;">
-      <span class="section-cross">&#10013;</span>
-      <h2>Supporting Documents</h2>
+    <p class="print-docs-heading">Supporting Documents</p>
+
+    <div class="print-pdf-grid">
+      <div class="print-pdf-card">
+        <p class="pdf-title">Letter from Doctor</p>
+        <embed src="workcover/letterfromdoctor.pdf" type="application/pdf">
+        <p class="pdf-link"><a href="workcover/letterfromdoctor.pdf" target="_blank" rel="noopener">Open in new tab</a></p>
+      </div>
+
+      <div class="print-pdf-card">
+        <p class="pdf-title">Affidavit — God's Protocol</p>
+        <embed src="workcover/affidavit-gods-protocol.pdf" type="application/pdf">
+        <p class="pdf-link"><a href="workcover/affidavit-gods-protocol.pdf" target="_blank" rel="noopener">Open in new tab</a></p>
+      </div>
+
+      <div class="print-pdf-card">
+        <p class="pdf-title">Document — 10 May 2026</p>
+        <embed src="workcover/DOC100526-10052026150122.pdf" type="application/pdf">
+        <p class="pdf-link"><a href="workcover/DOC100526-10052026150122.pdf" target="_blank" rel="noopener">Open in new tab</a></p>
+      </div>
+
+      <div class="print-pdf-card">
+        <p class="pdf-title">Document — 27 May 2026</p>
+        <embed src="workcover/DOC270526-27052026173840.pdf" type="application/pdf">
+        <p class="pdf-link"><a href="workcover/DOC270526-27052026173840.pdf" target="_blank" rel="noopener">Open in new tab</a></p>
+      </div>
     </div>
 
-    <p class="print-text">The following supporting documents are included with this testimony:</p>
+    <p class="print-docs-heading">Text Message Evidence</p>
 
-    <div class="print-callout">
-      <h3>Letter from Doctor</h3>
-      <p class="print-text">Medical correspondence from Dr. John McNichol regarding Ed's knee injury and treatment.</p>
-      <p class="print-text" style="text-align:center;"><em>See attached document: letterfromdoctor.pdf</em></p>
+    <div class="print-text-group">
+      <p class="print-text-group-title">Messages with Mark</p>
+      <div class="print-text-images">
+        <img src="workcover/text-mark-1.jpeg" alt="Text message with Mark - 1">
+        <img src="workcover/text-mark-2.jpeg" alt="Text message with Mark - 2">
+        <img src="workcover/text-mark-3.jpeg" alt="Text message with Mark - 3">
+        <img src="workcover/text-mark-4.jpeg" alt="Text message with Mark - 4">
+        <img src="workcover/text-mark-5.jpeg" alt="Text message with Mark - 5">
+        <img src="workcover/text-mark-6.jpeg" alt="Text message with Mark - 6">
+        <img src="workcover/text-mark-7.jpeg" alt="Text message with Mark - 7">
+        <img src="workcover/text-mark-8.jpeg" alt="Text message with Mark - 8">
+        <img src="workcover/text-mark-9.jpeg" alt="Text message with Mark - 9">
+      </div>
     </div>
 
-    <div class="print-callout">
-      <h3>Affidavit — God's Protocol</h3>
-      <p class="print-text" style="text-align:center;"><em>See attached document: affidavit-gods-protocol.pdf</em></p>
-    </div>
-
-    <div class="print-callout">
-      <h3>Document — 10 May 2026</h3>
-      <p class="print-text" style="text-align:center;"><em>See attached document: DOC100526-10052026150122.pdf</em></p>
-    </div>
-
-    <div class="print-callout">
-      <h3>Document — 27 May 2026</h3>
-      <p class="print-text" style="text-align:center;"><em>See attached document: DOC270526-27052026173840.pdf</em></p>
+    <div class="print-text-group">
+      <p class="print-text-group-title">Messages with Joey</p>
+      <div class="print-text-images">
+        <img src="workcover/text-joey-1.jpeg" alt="Text message with Joey - 1">
+        <img src="workcover/text-joey-2.jpeg" alt="Text message with Joey - 2">
+        <img src="workcover/text-joey-3.jpeg" alt="Text message with Joey - 3">
+        <img src="workcover/text-joey-4.jpeg" alt="Text message with Joey - 4">
+      </div>
     </div>
   </section>
 
