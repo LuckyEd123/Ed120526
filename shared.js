@@ -79,6 +79,7 @@
   }
 
   function installCommentsWidget() {
+    if (document.body.hasAttribute('data-no-comments')) return;
     // Older pages wrap the widget in .comments-card without .comments-section.
     // Detect the actual controls as well as either wrapper to prevent duplicates.
     if (document.querySelector('.comments-section, .comments-card, #commentList, .comment-form')) return;
