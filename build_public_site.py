@@ -1,4 +1,4 @@
-"""Build the GitHub Pages artifact from the five navigation pages and their files."""
+"""Build the GitHub Pages artifact from the navigation pages and their files."""
 
 from __future__ import annotations
 
@@ -15,7 +15,8 @@ PAGES = {
     Path("index.html"),
     Path("gods-spectrum-to-life/index.html"),
     Path("empowerment/index.html"),
-    Path("workcover/index.html"),
+    Path("victory/index.html"),
+    Path("victory-pending/index.html"),
     Path("workcover-archive/index.html"),
 }
 SITE_FILES = {Path("CNAME"), Path("robots.txt"), Path("sitemap.xml")}
