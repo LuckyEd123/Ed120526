@@ -17,6 +17,7 @@ PAGES = {
     Path("empowerment/index.html"),
     Path("victory/index.html"),
     Path("victory-pending/index.html"),
+    Path("gods-personal-testimony/index.html"),
     Path("workcover-archive/index.html"),
 }
 SITE_FILES = {Path("CNAME"), Path("robots.txt"), Path("sitemap.xml")}
